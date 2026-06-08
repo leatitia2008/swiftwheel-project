@@ -1,0 +1,125 @@
+╔════════════════════════════════════════════════════════════╗
+║     SWIFTWHEELS - TROUBLESHOOTING REGISTRATION ERROR      ║
+╔════════════════════════════════════════════════════════════╝
+
+If you're getting an error when trying to register, follow these steps:
+
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Diagnose the Problem
+─────────────────────────────
+Run the diagnostic test:
+
+cd backend-project
+node test-db.js
+
+This will tell you exactly what's wrong!
+
+═══════════════════════════════════════════════════════════════
+
+COMMON ERRORS & SOLUTIONS:
+
+❌ Error: "Unknown database 'swiftwheels'"
+─────────────────────────────────────────
+✅ SOLUTION: The database hasn't been created yet.
+   
+   Run this command:
+   cd backend-project
+   node setup.js
+
+─────────────────────────────────────────
+
+❌ Error: "Table 'swiftwheels.users' doesn't exist"
+─────────────────────────────────────────
+✅ SOLUTION: The tables haven't been created.
+   
+   Run this command:
+   cd backend-project
+   node setup.js
+
+─────────────────────────────────────────
+
+❌ Error: "ECONNREFUSED" or "connect ECONNREFUSED"
+─────────────────────────────────────────
+✅ SOLUTION: MySQL server is not running.
+   
+   Start MySQL:
+   - Windows: Open Services, start MySQL80
+   - Or: Open XAMPP/WAMP and start MySQL
+
+─────────────────────────────────────────
+
+❌ Error: "ER_ACCESS_DENIED_ERROR" or "Access denied"
+─────────────────────────────────────────
+✅ SOLUTION: Wrong MySQL password.
+   
+   Edit the file: backend-project/.env
+   Update the line: DB_PASSWORD=your_password_here
+
+─────────────────────────────────────────
+
+❌ Error: "Email already registered"
+─────────────────────────────────────────
+✅ SOLUTION: That email is already in use.
+   
+   Try:
+   - Use a different email address
+   - Or login with that email instead
+
+─────────────────────────────────────────
+
+❌ Error: "Cannot POST /api/auth/register"
+─────────────────────────────────────────
+✅ SOLUTION: Backend server is not running.
+   
+   Start the backend:
+   cd backend-project
+   npm run dev
+
+═══════════════════════════════════════════════════════════════
+
+COMPLETE SETUP PROCESS (If nothing works):
+───────────────────────────────────────────
+
+1. Make sure MySQL is running
+   
+2. Open Terminal/CMD in project folder
+   
+3. Run setup:
+   cd backend-project
+   node setup.js
+   
+4. Start backend (keep window open):
+   npm run dev
+   
+5. Open NEW terminal, start frontend:
+   cd frontend-project
+   npm run dev
+   
+6. Open browser: http://localhost:5173
+
+═══════════════════════════════════════════════════════════════
+
+QUICK DIAGNOSTIC COMMAND:
+─────────────────────────
+cd backend-project
+node test-db.js
+
+This will show you exactly what the problem is!
+
+═══════════════════════════════════════════════════════════════
+
+VERIFY SETUP CHECKLIST:
+───────────────────────
+[ ] MySQL server is running
+[ ] Database 'swiftwheels' exists
+[ ] All 8 tables exist (users, customers, vehicles, etc.)
+[ ] Backend server is running on port 5000
+[ ] Frontend server is running on port 5173
+[ ] Browser can access http://localhost:5173
+
+═══════════════════════════════════════════════════════════════
+
+Still having issues? Check the backend terminal for error messages!
+
+The backend will show you exactly what went wrong.

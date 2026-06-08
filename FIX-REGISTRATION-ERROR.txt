@@ -1,0 +1,143 @@
+╔════════════════════════════════════════════════════════════════╗
+║                 FIX REGISTRATION ERROR - READ THIS            ║
+╚════════════════════════════════════════════════════════════════╝
+
+📌 THE PROBLEM:
+   You're getting a server error when trying to register.
+   
+📌 MOST LIKELY CAUSE:
+   The database tables haven't been created yet!
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 THE FIX (Choose ONE method):
+
+METHOD 1: Use the Batch File (EASIEST)
+────────────────────────────────────────
+1. Close all terminals
+2. Double-click: SETUP-DATABASE.bat
+3. Wait for it to finish
+4. Then start backend and frontend again
+
+METHOD 2: Manual Setup
+──────────────────────
+Open Terminal/CMD and run:
+
+cd backend-project
+node setup.js
+
+Then restart your servers.
+
+METHOD 3: Diagnose First
+────────────────────────
+Want to see what's wrong first?
+
+cd backend-project
+node test-db.js
+
+This shows you exactly what the problem is!
+
+═══════════════════════════════════════════════════════════════════
+
+📋 COMPLETE RESTART PROCESS:
+
+1. STOP both backend and frontend servers (Ctrl+C)
+
+2. Setup database:
+   cd backend-project
+   node setup.js
+
+3. Start backend (Terminal 1):
+   cd backend-project
+   npm run dev
+   
+   Wait until you see:
+   "SwiftWheels server running on http://localhost:5000"
+   "✅ Database connected successfully"
+
+4. Start frontend (Terminal 2 - NEW window):
+   cd frontend-project  
+   npm run dev
+
+5. Open browser: http://localhost:5173
+
+6. Try registering again!
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 WHAT THE SETUP DOES:
+
+The setup.js script will:
+✅ Create the 'swiftwheels' database
+✅ Create 8 tables (users, customers, vehicles, etc.)
+✅ Add a default admin account
+✅ Set up all relationships
+
+═══════════════════════════════════════════════════════════════════
+
+❓ COMMON QUESTIONS:
+
+Q: Why didn't it work automatically?
+A: You need to run the database setup ONCE before using the app.
+
+Q: Will I lose data if I run setup again?
+A: No, the setup checks if tables exist and won't delete data.
+
+Q: Do I need to run setup every time?
+A: No, only ONCE! After that, just start backend and frontend.
+
+Q: What if setup fails?
+A: Make sure MySQL server is running first!
+   Check Services (Windows) or XAMPP/WAMP
+
+═══════════════════════════════════════════════════════════════════
+
+✅ TO VERIFY IT WORKED:
+
+After running setup, you should see:
+"✓ Database created"
+"✓ All tables created successfully"
+"✅ Database setup complete!"
+
+Then when you start the backend server, you should see:
+"SwiftWheels server running on http://localhost:5000"
+"✅ Database connected successfully"
+
+If you see these messages, registration will work!
+
+═══════════════════════════════════════════════════════════════════
+
+🆘 STILL NOT WORKING?
+
+1. Check MySQL is running:
+   - Windows: Services → MySQL80 (should be "Running")
+   - Or XAMPP/WAMP control panel
+
+2. Check the .env file:
+   backend-project/.env
+   Make sure DB_PASSWORD matches your MySQL password
+
+3. Look at the backend terminal for error messages
+   The error message will tell you exactly what's wrong!
+
+4. Read TROUBLESHOOTING.txt for more help
+
+═══════════════════════════════════════════════════════════════════
+
+💡 QUICK TIP:
+
+Before you try to register, always make sure you see this in the
+backend terminal:
+
+"✅ Database connected successfully"
+
+If you don't see this, registration won't work!
+
+═══════════════════════════════════════════════════════════════════
+
+Run this now to fix the issue:
+
+cd backend-project
+node setup.js
+
+═══════════════════════════════════════════════════════════════════

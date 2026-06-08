@@ -1,0 +1,116 @@
+═══════════════════════════════════════════════════════════════════
+     ⚠️  FIX YOUR REGISTRATION ERROR - SIMPLE 4 STEPS
+═══════════════════════════════════════════════════════════════════
+
+YOUR ERROR:
+  When you click "Create Account" → You get "Server Error"
+
+THE CAUSE:
+  MySQL database server is NOT running on your computer
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: START MYSQL SERVER
+═══════════════════════════
+
+Press Windows Key + R → Type: services.msc → Press Enter
+
+Find "MySQL80" or "MySQL" in the list
+
+Right-click → Click "Start"
+
+Wait until Status shows "Running"
+
+════════════════════════════════════════════════════════════════════
+
+STEP 2: SETUP THE DATABASE (ONE TIME ONLY)
+═══════════════════════════════════════════
+
+Open Command Prompt or Terminal
+
+Type these commands:
+
+  cd c:\Users\ISANO\Desktop\MUJAWARIYA_JOSELINE_NATIONAL_PRACTICAL_EXAM_2026\backend-project
+  node setup.js
+
+You should see:
+  ✓ Database created
+  ✓ All tables created successfully
+  ✅ Database setup complete!
+
+════════════════════════════════════════════════════════════════════
+
+STEP 3: START YOUR SERVERS
+═══════════════════════════
+
+TERMINAL 1 - Backend:
+  cd c:\Users\ISANO\Desktop\MUJAWARIYA_JOSELINE_NATIONAL_PRACTICAL_EXAM_2026\backend-project
+  npm run dev
+
+Wait for:
+  "SwiftWheels server running on http://localhost:5000"
+  "✅ Database connected successfully"
+
+TERMINAL 2 - Frontend (NEW WINDOW):
+  cd c:\Users\ISANO\Desktop\MUJAWARIYA_JOSELINE_NATIONAL_PRACTICAL_EXAM_2026\frontend-project
+  npm run dev
+
+════════════════════════════════════════════════════════════════════
+
+STEP 4: TRY REGISTRATION AGAIN
+═══════════════════════════════
+
+Open browser: http://localhost:5173
+
+Click "Register here"
+
+Fill the form:
+  - Full Name: Your Name
+  - Email: yourname@email.com
+  - Role: Staff or Admin
+  - Password: YourPassword123
+  - Confirm Password: YourPassword123
+
+Click "Create Account"
+
+✅ SUCCESS! Account created!
+
+════════════════════════════════════════════════════════════════════
+
+🔍 QUICK CHECK - Is MySQL Running?
+
+Double-click this file: CHECK-MYSQL.bat
+
+If you see "[OK] MySQL service is running" → MySQL is ready!
+If you see "[ERROR] MySQL service is NOT running" → Do STEP 1
+
+════════════════════════════════════════════════════════════════════
+
+❓ DON'T HAVE MySQL INSTALLED?
+
+Option 1: Download MySQL
+  https://dev.mysql.com/downloads/installer/
+
+Option 2: Download XAMPP (Easier - Includes MySQL)
+  https://www.apachefriends.org/download.html
+  
+After installing, start MySQL service and continue from STEP 2
+
+════════════════════════════════════════════════════════════════════
+
+💡 REMEMBER:
+
+✅ MySQL must be RUNNING before you start the backend
+✅ Backend must be RUNNING before you start the frontend
+✅ Database setup (node setup.js) is done ONLY ONCE
+
+════════════════════════════════════════════════════════════════════
+
+THE ORDER:
+  1. Start MySQL service
+  2. Setup database (node setup.js) - ONCE
+  3. Start backend (npm run dev)
+  4. Start frontend (npm run dev)
+  5. Register!
+
+════════════════════════════════════════════════════════════════════

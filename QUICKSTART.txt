@@ -1,0 +1,173 @@
+╔═══════════════════════════════════════════════════════════════╗
+║         🚀 SWIFTWHEELS ENTERPRISE - QUICK START GUIDE         ║
+║              Fleet Management System - Huye City              ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 PREREQUISITES:
+   ✓ Node.js installed (v18+)
+   ✓ MySQL Server installed (v8+)
+   ✓ MySQL running on localhost:3306
+
+═══════════════════════════════════════════════════════════════
+
+🗄️  STEP 1: SETUP DATABASE (Choose ONE option)
+
+   Option A - Automatic Setup:
+   ---------------------------
+   Open Terminal/CMD in project folder:
+   
+   cd backend-project
+   node setup.js
+
+   Option B - Manual Import:
+   -------------------------
+   1. Open MySQL Workbench or phpMyAdmin
+   2. Import the file: schema.sql
+   3. Database 'swiftwheels' will be created
+
+   Option C - Command Line:
+   ------------------------
+   mysql -u root -p
+   CREATE DATABASE swiftwheels;
+   USE swiftwheels;
+   SOURCE schema.sql;
+   EXIT;
+
+═══════════════════════════════════════════════════════════════
+
+🔧 STEP 2: CONFIGURE BACKEND
+
+   The .env file is already created with:
+   
+   DB_HOST=localhost
+   DB_USER=root
+   DB_PASSWORD=              👈 Update if you have a password
+   DB_NAME=swiftwheels
+   SESSION_SECRET=swiftwheels_session_secret_2026
+   JWT_SECRET=swiftwheels_jwt_secret_2026
+   PORT=5000
+
+   If your MySQL password is different, edit:
+   backend-project/.env
+
+═══════════════════════════════════════════════════════════════
+
+▶️  STEP 3: RUN THE APPLICATION
+
+   Terminal 1 - Backend Server:
+   ----------------------------
+   cd backend-project
+   npm run dev
+   
+   ✅ Backend running on: http://localhost:5000
+
+   Terminal 2 - Frontend Server:
+   -----------------------------
+   cd frontend-project
+   npm run dev
+   
+   ✅ Frontend running on: http://localhost:5173
+
+═══════════════════════════════════════════════════════════════
+
+🌐 STEP 4: ACCESS THE APPLICATION
+
+   Open your browser and go to:
+   👉 http://localhost:5173
+
+   Default Login Credentials:
+   Email:    admin@swiftwheels.com
+   Password: Admin@123
+
+   ⚠️  Register a new admin account and delete the default one!
+
+═══════════════════════════════════════════════════════════════
+
+📱 AVAILABLE FEATURES:
+
+   🔐 Authentication:
+      • Login with session management
+      • User registration
+      • Password reset via JWT token
+
+   📊 Core Operations:
+      • Dashboard with statistics
+      • Customer Management (CRUD + Search)
+      • Vehicle Fleet Management (CRUD + Search)
+      • Rental Reservations (CRUD + Auto-calculation)
+      • Vehicle Sales Tracking (CRUD)
+      • Promotions Management (CRUD)
+      • Customer Feedback (CRUD)
+      • Employee Coordination (CRUD + Search)
+      • Performance Reports (with Print)
+
+═══════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING:
+
+   ❌ "Unknown database 'swiftwheels'"
+   → Run: node backend-project/setup.js
+
+   ❌ "ECONNREFUSED" or "ER_ACCESS_DENIED"
+   → Check MySQL is running
+   → Verify credentials in backend-project/.env
+
+   ❌ "Port 5000 already in use"
+   → Change PORT in backend-project/.env
+
+   ❌ CORS errors
+   → Ensure backend is running before starting frontend
+   → Check both servers are on correct ports
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFICATION CHECKLIST:
+
+   Before testing, ensure:
+   [ ] MySQL Server is running
+   [ ] Database 'swiftwheels' exists with tables
+   [ ] Backend server started (port 5000)
+   [ ] Frontend server started (port 5173)
+   [ ] Browser opened to http://localhost:5173
+
+═══════════════════════════════════════════════════════════════
+
+📁 PROJECT STRUCTURE:
+
+   schema.sql                    # Database schema
+   
+   backend-project/
+     ├── server.js               # All backend logic
+     ├── setup.js                # Database setup script
+     └── .env                    # Configuration
+   
+   frontend-project/
+     ├── src/
+     │   ├── pages/              # All React pages
+     │   ├── components/         # Layout & Modal
+     │   ├── App.jsx             # Routes
+     │   └── AuthContext.jsx     # Auth state
+     └── vite.config.js          # Vite + Tailwind v4
+
+═══════════════════════════════════════════════════════════════
+
+🎯 TECH STACK:
+
+   Frontend:  React 19 + Vite 8 + Tailwind CSS v4
+   Backend:   Node.js + Express 5 + MySQL
+   Auth:      Session + JWT + bcrypt
+
+═══════════════════════════════════════════════════════════════
+
+💡 QUICK TIPS:
+
+   • All backend logic is in server.js (well-commented)
+   • Frontend is fully responsive (mobile-ready)
+   • Search works on all list pages
+   • Reports can be printed via browser
+   • Sessions last 24 hours
+   • Reset tokens expire in 15 minutes
+
+═══════════════════════════════════════════════════════════════
+
+Built for SwiftWheels Enterprise - Huye City, Rwanda 🇷🇼
